@@ -1,0 +1,27 @@
+---
+import { issuesUrl, contactEmail, socials } from "../data/site";
+---
+<section id="contact" data-a="s-contact" class="section light split center">
+  <span class="ghost" aria-hidden="true">08</span>
+  <div class="col-l">
+    <span class="m eyebrow">08 / Contact</span>
+    <h2 class="d d-wide h-l">Missing<br />something?<br />Say it.</h2>
+    <ul class="links" role="list">
+      <li><span class="m eyebrow">Request a feature</span><a href={issuesUrl} class="d tl ul-red big">Tell us what to build</a></li>
+      <li><span class="m eyebrow">Contact</span><a href={`mailto:${contactEmail}`} class="d tl ul-red big">[email address]</a></li>
+      <li><span class="m eyebrow">Socials</span><div class="d socials">{socials.map((s) => <a class="tl" href={s.href}>{s.name}</a>)}</div></li>
+    </ul>
+  </div>
+  <div class="col-r"><div data-a="heart" class="heart" aria-hidden="true"></div></div>
+</section>
+
+<style>
+  .center { align-items: center; }
+  .links { list-style: none; margin: 12px 0 0; padding: 0; max-width: 470px; display: flex; flex-direction: column; }
+  .links li { border-top: 1px solid var(--ink); padding: 14px 0; display: flex; flex-direction: column; gap: 2px; }
+  .big { font-size: 30px; padding: 10px 0; }
+  .socials { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 30px; }
+  .socials a { padding: 10px 0; }
+  .heart { width: 560px; max-width: 100%; height: 530px; }
+  @media (max-width: 899px) { .heart { display: none; } }
+</style>

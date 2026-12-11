@@ -1,0 +1,42 @@
+---
+import { hero } from "../data/site";
+const messy = [
+  ["m", -8, 12], ["e", 5, -14], ["s", -4, 7], ["s", 9, -8], ["y", -7, 15], [".", 4, -5],
+] as const;
+---
+<section id="main" data-a="s-hero" class="hero dark">
+  <h1 class="d d-wide headline">
+    Say it <span data-a="messy" class="messy" aria-label="messy.">{messy.map(([ch, r, y]) => <span aria-hidden="true" style={`transform: rotate(${r}deg) translateY(${(y / 150).toFixed(3)}em)`}>{ch}</span>)}</span><br />
+    <span data-a="lands" class="word">It lands</span><br />
+    <span data-a="clean" class="word">clean.</span>
+  </h1>
+  <div class="below">
+    <p class="lead">{hero.lead}</p>
+    <div class="ctas">
+      <a class="btn btn-solid" href="#download">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14" /></svg>
+        Download
+      </a>
+      <a class="btn btn-line" href="#try">Try live</a>
+    </div>
+    <div class="m meta"><span>{hero.platforms}</span><span aria-hidden="true" class="cue">Scroll to follow the thread ↓</span></div>
+  </div>
+</section>
+
+<style>
+  .hero { padding: 32px var(--pad) 88px; display: flex; flex-direction: column; gap: 48px; }
+  .headline { font-size: clamp(50px, 9.6vw, 150px); }
+  .messy { display: inline-block; white-space: nowrap; }
+  .messy span { display: inline-block; }
+  .word { display: inline-block; }
+  .below { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .lead { margin: 0; max-width: 880px; font-size: 26px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ctas .btn { min-height: 60px; padding: 0 34px; font-size: 19px; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; width: 100%; color: var(--muted); margin-top: 10px; }
+  @media (max-width: 899px) {
+    .hero { gap: 32px; padding-bottom: 56px; }
+    .lead { font-size: 20px; }
+    .cue { display: none; }
+  }
+</style>

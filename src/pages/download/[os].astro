@@ -1,0 +1,180 @@
+---
+import Base from "../../layouts/Base.astro";
+import { platforms, assetUrl, versionLabel, release, issuesUrl, type Platform } from "../../data/site";
+
+export function getStaticPaths() {
+  return platforms.map((p) => ({ params: { os: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Platform };
+const multi = p.variants.length > 1;
+const variants = p.variants.map((v) => ({ ...v, url: assetUrl(v.file) }));
+const first = variants[0];
+const dl = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg>';
+---
+<Base title={`Download Earheart for ${p.name}`} header="back">
+  <main id="main" data-dl data-auto={release.version ? "1" : "0"}>
+    <section class="section dark top">
+      <span class="m eyebrow">Download · {p.tag}</span>
+      <h1 class="d d-wide started">Your download<br />has started.</h1>
+      <div class="run" aria-hidden="true"><div class="line"></div><span class="knot"></span></div>
+      <p class="b info">
+        Earheart {versionLabel} for {p.name}{multi && <> (<span data-vname>{first.name}</span>)</>} · {release.sizeMb} MB. It is saving to your Downloads folder.
+      </p>
+      <div class="again">
+        <span class="m soft">Didn't start?</span>
+        <a class="btn btn-solid m" data-vurl-href href={first.url}><Fragment set:html={dl} />Download again</a>
+      </div>
+      <div class="copy">
+        <label for="dl-link" class="m soft">Or copy the link</label>
+        <div class="copy-row">
+          <input id="dl-link" readonly value={first.url} data-vurl-value />
+          <button type="button" class="m copy-btn" data-copy-target="dl-link">Copy</button>
+        </div>
+      </div>
+      {p.note && <p class="m soft">{p.note}</p>}
+    </section>
+
+    <section class="section light steps-sec">
+      <div class="steps-head">
+        <div class="stack gap">
+          <span class="m eyebrow">Install</span>
+          <h2 class="d d-wide steps-title">Four steps<br />and you're talking.</h2>
+        </div>
+        {multi && (
+          <div class="m tabs" role="group" aria-label="Package type">
+            {variants.map((v, i) => <button type="button" class="m tab" aria-pressed={i === 0 ? "true" : "false"} data-variant={v.id} data-name={v.name} data-url={v.url}>{v.name}</button>)}
+          </div>
+        )}
+      </div>
+      <p class="m soft">Draft steps · confirm against the real installer before launch</p>
+
+      {variants.map((v, vi) => (
+        <ol class="steps" data-steps={v.id} hidden={vi !== 0}>
+          {v.steps.map((s, i) => (
+            <li class="step">
+              {i < v.steps.length - 1 && <span class="link" aria-hidden="true"></span>}
+              <span class:list={["d", "node", { last: i === v.steps.length - 1 }]}>{i + 1}</span>
+              <div class="text">
+                <h3 class="d">{s.title}</h3>
+                <p class="b">{s.body}</p>
+                {s.code && (
+                  <div class="code-row">
+                    <code id={`code-${v.id}-${i}`}>{s.code}</code>
+                    <button type="button" class="m copy-btn dark-btn" data-copy-target={`code-${v.id}-${i}`}>Copy</button>
+                  </div>
+                )}
+              </div>
+              <div class="shot" role="img" aria-label={`Screenshot placeholder: ${s.shot}`}><span class="m">Screenshot · {s.shot}</span></div>
+            </li>
+          ))}
+        </ol>
+      ))}
+    </section>
+
+    <section class="section dark trouble">
+      <div class="stack gap">
+        <div class="badge-row"><span class="m eyebrow">Troubleshooting</span><span class="m v2">Coming in v2</span></div>
+        <h2 class="d d-wide steps-title">Stuck?</h2>
+        <p class="b soft-2">Placeholder: common install problems for {p.name} and how to fix them will live here.</p>
+      </div>
+      <a class="btn btn-line m" href={issuesUrl}>Ask on GitHub issues</a>
+    </section>
+
+    <footer class="dl-foot">
+      <nav aria-label="Other platforms" class="m others">
+        <span class="soft">Other platforms</span>
+        {platforms.map((o) => o.slug === p.slug
+          ? <span aria-current="page" class="soft">{o.name}</span>
+          : <a class="tl" href={`/download/${o.slug}/`}>{o.name}</a>)}
+      </nav>
+      <a href="/" class="m tl">← Back to Earheart</a>
+    </footer>
+  </main>
+</Base>
+
+<style>
+  .soft { color: var(--muted); }
+  .soft-2 { color: var(--soft-on-dark); max-width: 460px; }
+  .gap { gap: 24px; }
+  .top { padding-top: 72px; padding-bottom: 88px; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+  .started { font-size: clamp(48px, 7.4vw, 112px); }
+  .run { width: 100%; max-width: 720px; height: 14px; position: relative; }
+  .line { position: absolute; left: 0; top: 5px; height: 3px; border-radius: 2px; background: var(--red); width: 100%; animation: run 2.4s cubic-bezier(.4,0,.2,1) .2s both; }
+  .knot { position: absolute; right: -7px; top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--red); }
+  @keyframes run { from { width: 0; } to { width: 100%; } }
+  .info { max-width: 640px; color: var(--soft-on-dark); }
+  .again { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 8px; }
+  .again .btn { min-height: 52px; padding: 0 24px; gap: 10px; }
+  .copy { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 720px; }
+  .copy-row, .code-row { display: flex; gap: 8px; }
+  #dl-link { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line-dark); background: var(--ink-3); color: var(--paper); font-family: var(--font-mono); font-size: 13px; }
+  .copy-btn { flex: none; min-height: 52px; min-width: 104px; padding: 0 18px; border-radius: 12px; border: 1px solid #8a8780; background: transparent; color: var(--paper); cursor: pointer; }
+
+  .steps-sec { display: flex; flex-direction: column; gap: 40px; padding-bottom: 104px; }
+  .steps-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .steps-title { font-size: clamp(40px, 5.6vw, 84px); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab { min-height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+  .tab[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .steps[hidden] { display: none; }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 48px; }
+  .step { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 40px; }
+  .link { position: absolute; left: 22px; top: 46px; bottom: -50px; width: 3px; background: var(--red); }
+  .node { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--red); background: var(--paper); color: var(--ink); font-size: 22px; letter-spacing: 0; }
+  .node.last { background: var(--red); color: #fff; }
+  .text { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
+  .text h3 { font-size: 34px; }
+  .text .b { max-width: 460px; color: var(--muted-on-light); }
+  .code-row { max-width: 520px; }
+  code { flex: 1 1 0; min-width: 0; display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 10px; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 13px; overflow-x: auto; white-space: nowrap; }
+  .dark-btn { min-height: 48px; min-width: 96px; border-radius: 10px; border-color: var(--ink); color: var(--ink); }
+  .shot { flex: 0 1 440px; min-width: 260px; aspect-ratio: 16 / 10; border-radius: 14px; border: 1.5px dashed var(--muted); display: flex; align-items: center; justify-content: center; padding: 16px; text-align: center; color: var(--muted); }
+
+  .trouble { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 72px; border-bottom: 1px solid var(--line-dark); }
+  .badge-row { display: flex; align-items: center; gap: 12px; }
+  .v2 { padding: 4px 10px; border-radius: 12px; border: 1px solid #8a8780; color: var(--soft-on-dark); }
+  .dl-foot { padding: 40px var(--pad) 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
+  .others { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+  .others > * { padding: 12px 0; }
+  .dl-foot a { text-decoration: underline; text-underline-offset: 5px; }
+  @media (max-width: 899px) {
+    .step { gap: 16px 20px; }
+    .text { flex-basis: calc(100% - 68px); }
+    .shot { flex-basis: 100%; margin-left: 68px; min-width: 0; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-dl]");
+  if (root) {
+    const setVariant = (btn: HTMLButtonElement) => {
+      root.querySelectorAll<HTMLButtonElement>(".tab").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      root.querySelectorAll<HTMLElement>("[data-steps]").forEach((ol) => { ol.hidden = ol.dataset.steps !== btn.dataset.variant; });
+      const url = btn.dataset.url ?? "";
+      root.querySelectorAll<HTMLAnchorElement>("[data-vurl-href]").forEach((a) => (a.href = url));
+      root.querySelectorAll<HTMLInputElement>("[data-vurl-value]").forEach((i) => (i.value = url));
+      root.querySelectorAll<HTMLElement>("[data-vname]").forEach((s) => (s.textContent = btn.dataset.name ?? ""));
+    };
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>(".tab")];
+    tabs.forEach((b) => b.addEventListener("click", () => setVariant(b)));
+    const wanted = new URLSearchParams(location.search).get("type");
+    const start = tabs.find((t) => t.dataset.variant === wanted);
+    if (start) setVariant(start);
+
+    root.querySelectorAll<HTMLButtonElement>("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const el = document.getElementById(btn.dataset.copyTarget ?? "");
+        const text = el instanceof HTMLInputElement ? el.value : el?.textContent ?? "";
+        try { await navigator.clipboard.writeText(text); } catch { /* clipboard blocked: the text is still selectable */ }
+        btn.textContent = "Copied";
+        setTimeout(() => (btn.textContent = "Copy"), 1800);
+      });
+    });
+
+    // Start the download automatically, once real release assets exist.
+    if (root.dataset.auto === "1") {
+      const a = root.querySelector<HTMLAnchorElement>("[data-vurl-href]");
+      if (a) setTimeout(() => { location.href = a.href; }, 600);
+    }
+  }
+</script>

@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import Thread from "../components/Thread.astro";
+import Hero from "../components/Hero.astro";
+import Demo from "../components/Demo.astro";
+import WorksWith from "../components/WorksWith.astro";
+import Features from "../components/Features.astro";
+import CleanupStyle from "../components/CleanupStyle.astro";
+import SwapModel from "../components/SwapModel.astro";
+import Private from "../components/Private.astro";
+import Faq from "../components/Faq.astro";
+import GitHub from "../components/GitHub.astro";
+import Contact from "../components/Contact.astro";
+import DownloadSection from "../components/DownloadSection.astro";
+---
+<Base title="Earheart · Talk to any app. It comes out clean.">
+  <main id="top">
+    <Thread />
+    <Hero />
+    <Demo />
+    <WorksWith />
+    <Features />
+    <CleanupStyle />
+    <SwapModel />
+    <Private />
+    <Faq />
+    <GitHub />
+    <Contact />
+    <DownloadSection />
+  </main>
+</Base>
+
+<style>
+  #top { position: relative; }
+</style>

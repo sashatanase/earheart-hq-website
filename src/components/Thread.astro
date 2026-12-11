@@ -1,0 +1,20 @@
+---
+// Overlay for the scroll-drawn thread. Hidden under 900px wide, where the layout stacks.
+---
+<svg id="thr-svg" class="thread" aria-hidden="true" width="1440" height="10">
+  <path id="thrs" d="" fill="none" stroke="rgba(19,19,19,0.20)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 5)" />
+  <path id="thr" d="" fill="none" stroke="#E5364E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <g id="thr-nodes"></g>
+  <circle id="tipg" r="17" cx="-40" cy="-40" fill="#E5364E" opacity="0.25" />
+  <circle id="tip" r="7" cx="-40" cy="-40" fill="#E5364E" />
+</svg>
+
+<style>
+  .thread { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; overflow: visible; }
+  @media (max-width: 899px) { .thread { display: none; } }
+</style>
+
+<script>
+  import { initThread } from "../scripts/thread.js";
+  initThread();
+</script>

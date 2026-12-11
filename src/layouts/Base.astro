@@ -1,0 +1,99 @@
+---
+import "../styles/global.css";
+import { repo, socials, versionLabel, hero } from "../data/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** "site" shows the full nav; "back" shows a back link for focused pages */
+  header?: "site" | "back";
+}
+const { title, description = hero.lead, header = "site" } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#131313" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <svg class="grain" aria-hidden="true">
+      <filter id="gn"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+      <rect width="100%" height="100%" filter="url(#gn)" />
+    </svg>
+    <a class="skip m" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="bar">
+        <a href="/" class="d logo">Earheart</a>
+        {header === "site" ? (
+          <>
+            <nav class="m nav" aria-label="Main">
+              <a href="/about/">About</a>
+              <a href={repo}>GitHub</a>
+            </nav>
+            <div class="m actions">
+              <a class="btn btn-line btn-sm m" href="/#try">Try live</a>
+              <a class="btn btn-solid btn-sm m" href="/#download"><span class="rec" aria-hidden="true"></span>Download</a>
+            </div>
+          </>
+        ) : (
+          <a href="/" class="m tl back">← Back to Earheart</a>
+        )}
+      </div>
+    </header>
+
+    <slot />
+
+    {header === "site" && (
+      <footer class="site-footer">
+        <div class="cols">
+          <p class="b lead">Earheart lets you talk to any AI tool or app you use and cleans up your thoughts on the way.</p>
+          <nav aria-label="Sitemap" class="m col">
+            <span class="label">Sitemap</span>
+            <a href="/">Home</a>
+            <a href="/about/">About</a>
+            <a href="/#try">Try live</a>
+            <a href="/#download">Download</a>
+          </nav>
+          <nav aria-label="Socials" class="m col">
+            <span class="label">Socials</span>
+            <a href={repo}>GitHub</a>
+            {socials.map((s) => <a href={s.href}>{s.name}</a>)}
+          </nav>
+        </div>
+        <div class="m legal"><span>© {new Date().getFullYear()} Earheart</span><span>Version {versionLabel}</span></div>
+        <div class="d wordmark" aria-hidden="true">Earheart</div>
+      </footer>
+    )}
+  </body>
+</html>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 10; background: var(--ink); color: var(--paper); }
+  .bar { padding: 14px var(--pad); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 36px; }
+  .logo { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-size: 26px; }
+  .nav { display: flex; gap: 36px; margin-left: auto; }
+  .nav a { text-decoration: none; padding: 14px 0; }
+  .actions { display: flex; gap: 8px; }
+  .back { margin-left: auto; padding: 14px 0; }
+  .rec { width: 8px; height: 8px; border-radius: 50%; background: var(--red-ui); }
+  @media (max-width: 899px) {
+    .nav { display: none; }
+    .actions { margin-left: auto; }
+    .actions .btn-line { display: none; }
+  }
+
+  .site-footer { padding: 72px var(--pad) 0; display: flex; flex-direction: column; gap: 72px; overflow: hidden; }
+  .cols { display: flex; flex-wrap: wrap; gap: 40px 96px; }
+  .lead { flex: 2 1 320px; max-width: 420px; color: var(--soft-on-dark); }
+  .col { flex: 1 1 160px; display: flex; flex-direction: column; }
+  .col a { text-decoration: none; padding: 13px 0; }
+  .label { color: var(--muted-on-dark); margin-bottom: 8px; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted-on-dark); }
+  .wordmark { font-size: 21.5vw; line-height: .72; margin: 0 -0.04em -0.05em; white-space: nowrap; }
+</style>

@@ -1,0 +1,37 @@
+---
+import { privacyPoints } from "../data/site";
+---
+<section id="private" class="section light split center">
+  <span class="ghost" aria-hidden="true">05</span>
+  <div class="col-l">
+    <span class="m eyebrow">05 / Private</span>
+    <h2 class="d d-wide h-l">Nothing<br />leaves your<br />computer.<br /><span class="soft">By default.</span></h2>
+    <ul class="points" role="list">
+      {privacyPoints.map((p) => <li><strong class="d">{p.title}</strong><span class="b">{p.body}</span></li>)}
+    </ul>
+  </div>
+  <div class="col-r screen-col">
+    <div data-a="laptop" class="screen">
+      <div class="inside"><span class="power" aria-hidden="true"></span><span class="m">Your computer</span><span class="b">Audio in. Text out. By default, nothing goes past this screen.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .center { align-items: center; }
+  .soft { color: var(--muted); }
+  .points { list-style: none; margin: 12px 0 0; padding: 0; max-width: 470px; display: flex; flex-direction: column; }
+  .points li { border-top: 1px solid var(--ink); padding: 16px 0 18px; display: flex; flex-direction: column; gap: 6px; }
+  .points strong { font-size: 22px; }
+  .points .b { color: var(--muted-on-light); }
+  .screen-col { flex: 1 1 560px; padding: 0 12px; display: flex; justify-content: center; }
+  .screen { width: 560px; max-width: 100%; height: 430px; position: relative; }
+  .inside { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .inside .b { max-width: 230px; color: var(--muted-on-light); }
+  .power { width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
+  /* No thread on narrow screens: draw a simple monitor outline instead. */
+  @media (max-width: 899px) {
+    .screen { height: 260px; border: 3px solid var(--red); border-radius: 24px; outline: 3px solid var(--red); outline-offset: 10px; margin: 14px; }
+    .inside { top: 50%; }
+  }
+</style>

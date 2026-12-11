@@ -1,0 +1,131 @@
+---
+// The thread draws each card's illustration through the empty stage at the top of the card.
+---
+<section id="features" class="section dark features">
+  <span class="ghost" aria-hidden="true">02</span>
+  <div class="head">
+    <span class="m eyebrow">02 / Features</span>
+    <h2 class="d d-wide h-xl">Faster than typing.<br />Cleaner too.</h2>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div data-a="g0" class="stage"><span class="m cap l">typing</span><span class="m cap r">talking</span></div>
+      <span class="m eyebrow">A / Speed</span>
+      <h3 class="d">Time saving</h3>
+      <p class="b body">Draft: most people type around 60 words per minute and speak around 120. Earheart lets you work at talking speed.</p>
+      <div class="meters">
+        <div class="meter"><div class="m mrow dim"><span>Typing</span><span>60 wpm</span></div><span class="track" style="width: 50%"></span></div>
+        <div class="meter"><div class="mrow"><span class="m">Earheart</span><strong class="d big">120 wpm</strong></div><span class="track red" style="width: 100%"></span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div data-a="g1" class="stage"><span class="m cap l">a loud cafe</span><span class="m cap r">what it hears</span></div>
+      <span class="m eyebrow">B / Audio</span>
+      <h3 class="d">Low audio, noisy rooms</h3>
+      <p class="b body">Placeholder: a quiet voice, a busy cafe or music in the background still gives you a clean transcript.</p>
+      <div class="m tags"><span class="tag off">espresso machine ✕</span><span class="tag off">chatter ✕</span><span class="tag ok">your voice ✓</span></div>
+    </article>
+
+    <article class="card">
+      <div data-a="g2" class="stage"></div>
+      <span class="m eyebrow">C / Languages</span>
+      <h3 class="d">25 languages</h3>
+      <p class="b body">Placeholder: speak in the language you think in. Earheart writes it down in that language.</p>
+      <div class="m tags">{["EN", "RO", "DE", "FR", "ES", "IT"].map((l) => <span class="tag">{l}</span>)}<span class="tag inv">+19</span></div>
+    </article>
+
+    <article class="card">
+      <div data-a="g3" class="stage"><span class="m cap l"><s>freiday</s>&nbsp;&nbsp;Friday</span></div>
+      <span class="m eyebrow">D / Accuracy</span>
+      <h3 class="d">No errors</h3>
+      <p class="b body">Placeholder: spelling, punctuation and grammar are fixed before the text reaches your app.</p>
+      <div class="fixes">
+        <span><s>their going</s> <strong>they're going</strong></span>
+        <span><s>friday work</s> <strong>Friday works</strong></span>
+        <span><s>lets ship it</s> <strong>let's ship it.</strong></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div data-a="g4" class="stage"></div>
+      <span class="m eyebrow">E / Vocabulary</span>
+      <h3 class="d">Dictionary</h3>
+      <p class="b body">Placeholder: teach it your product names, colleagues and jargon once. It spells them right from then on.</p>
+      <div class="words"><span>Earheart</span><span>tBTC</span><span>Dana Okafor</span><span class="add">+ Add a word</span></div>
+    </article>
+
+    <article class="card">
+      <div data-a="g5" class="stage"><span data-a="sel" class="m sel">"make this friendlier"</span></div>
+      <span class="m eyebrow">F / Editing</span>
+      <h3 class="d">Select and transform</h3>
+      <p class="b body">Placeholder: highlight any text, say what you want done with it, and Earheart rewrites it in place.</p>
+      <div class="transform">
+        <span class="m dim">1 · You select</span>
+        <p><span class="selected">The build is late. Not our fault.</span></p>
+        <span class="m dim">2 · You say</span>
+        <p class="m say"><span class="rdot" aria-hidden="true"></span>"make this friendlier"</p>
+        <span class="m done">3 · Rewritten in place ✓</span>
+        <p class="result">The build is running late. We are on it and will update you soon.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div data-a="g6" class="stage"><span class="m cap l">your music</span><span class="m cap r">you talk · 20%</span></div>
+      <span class="m eyebrow">G / Audio ducking</span>
+      <h3 class="d">Your music steps aside</h3>
+      <p class="b body">Draft: when you start speaking, Earheart turns music, videos and calls down, then brings them back when you stop.</p>
+      <div class="meters">
+        <div class="meter"><div class="m mrow dim"><span>Music, before you talk</span><span>100%</span></div><span class="track" style="width: 100%"></span></div>
+        <div class="meter"><div class="m mrow"><span>Music, while you talk</span><span class="redtxt">20%</span></div><span class="track red" style="width: 20%"></span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .features { display: flex; flex-direction: column; gap: 60px; }
+  .head { display: flex; flex-direction: column; gap: 28px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 36px 32px; }
+  .card { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px; background: var(--ink-2); border: 1px solid #26262a; border-radius: 20px; padding: 0 24px 26px; }
+  .stage { height: 128px; position: relative; }
+  .cap { position: absolute; bottom: 2px; color: var(--muted); }
+  .cap.l { left: 4px; }
+  .cap.r { right: 4px; color: var(--paper); }
+  h3 { font-size: 34px; }
+  .body { max-width: 360px; color: var(--soft-on-dark); }
+  .meters { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .meter { display: flex; flex-direction: column; gap: 6px; }
+  .mrow { display: flex; justify-content: space-between; align-items: baseline; }
+  .dim { color: var(--muted); }
+  .big { font-size: 22px; white-space: nowrap; }
+  .track { display: block; height: 12px; border-radius: 6px; background: #3a3a3e; }
+  .track.red { background: var(--red); }
+  .redtxt { color: var(--red); }
+  .tags { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { padding: 7px 11px; border-radius: 15px; border: 1px solid var(--line-dark-2); }
+  .tag.off { border-color: #3a3a3e; color: var(--muted); }
+  .tag.ok { border-color: var(--green-soft); color: var(--green-soft); }
+  .tag.inv { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .fixes { margin-top: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
+  .fixes s { color: #7c7a75; }
+  .fixes strong { color: var(--green-soft); }
+  .words { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; font-weight: 500; font-size: 14px; }
+  .words span { padding: 7px 13px; border-radius: 16px; background: #242428; }
+  .words .add { background: none; border: 1px dashed var(--line-dark-2); color: var(--muted); }
+  .sel { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); padding: 6px 10px; letter-spacing: .04em; }
+  .transform { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.4; }
+  .transform p { margin: 0; }
+  .selected { background: var(--red); color: #fff; padding: 3px 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .say { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 15px; border: 1px solid var(--line-dark-2); }
+  .rdot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+  .done { color: var(--green-soft); }
+  .result { font-weight: 500; padding: 10px 12px; border-radius: 10px; background: rgba(111,207,159,.14); border: 1px solid rgba(111,207,159,.45); }
+  /* Without the thread (narrow screens), the stages would be empty space. */
+  @media (max-width: 899px) {
+    .stage { height: 24px; }
+    .cap, .sel { display: none; }
+    h3 { font-size: 30px; }
+  }
+</style>

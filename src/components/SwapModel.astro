@@ -1,0 +1,30 @@
+---
+import { models } from "../data/site";
+---
+<section id="model" class="section dark split">
+  <span class="ghost" aria-hidden="true">04</span>
+  <div class="col-l">
+    <span class="m eyebrow">04 / Swap model</span>
+    <h2 class="d d-wide h-l">Swap<br />its brain.</h2>
+    <p class="b note">Earheart comes with an AI model out of the box. Prefer another? Choose any language model to do the thinking.</p>
+  </div>
+  <ul class="col-r list" role="list">
+    {models.map((m, i) => (
+      <li data-a={`m${i}`} class="row">
+        <div class="txt"><strong class="d name">{m.name}</strong><span class="b sub">{m.note}</span></div>
+        {m.active && <span class="m badge">In use</span>}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .note { max-width: 430px; color: var(--soft-on-dark); }
+  .list { list-style: none; margin: 0; padding: 0 12px; display: flex; flex-direction: column; }
+  .row { display: flex; align-items: center; gap: 16px; padding: 24px 0; border-top: 1px solid var(--line-dark-2); }
+  .row:last-child { border-bottom: 1px solid var(--line-dark-2); }
+  .txt { display: flex; flex-direction: column; gap: 4px; }
+  .name { font-size: 30px; }
+  .sub { color: var(--soft-on-dark); }
+  .badge { margin-left: auto; padding: 5px 10px; border-radius: 12px; background: var(--paper); color: var(--ink); white-space: nowrap; }
+</style>

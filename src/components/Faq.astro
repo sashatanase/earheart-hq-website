@@ -1,0 +1,33 @@
+---
+import { faq } from "../data/site";
+---
+<section id="faq" data-a="s-faq" class="section dark split">
+  <span class="ghost" aria-hidden="true">06</span>
+  <div class="col-l faq-l">
+    <span class="m eyebrow">06 / FAQ</span>
+    <h2 class="d d-wide h-l">Asked<br />a lot.</h2>
+    <div data-a="qmark" class="qmark" aria-hidden="true"></div>
+  </div>
+  <div class="col-r list">
+    {faq.map((f, i) => (
+      <details open={i === 0}>
+        <summary class="d">{f.q}<span class="x" aria-hidden="true">+</span></summary>
+        <p class="b">{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq-l { flex: 1 1 360px; }
+  .qmark { width: 200px; height: 260px; margin-top: 16px; }
+  .list { flex: 2 1 560px; display: flex; flex-direction: column; border-top: 1px solid var(--paper); }
+  details { border-bottom: 1px solid var(--line-dark-2); padding: 18px 0; }
+  summary { cursor: pointer; list-style: none; font-size: 30px; line-height: 1; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; transition: color .15s; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--red); }
+  .x { display: inline-block; transition: transform .2s; }
+  details[open] .x { transform: rotate(45deg); }
+  details p { margin: 10px 0 6px; max-width: 620px; color: var(--soft-on-dark); }
+  @media (max-width: 899px) { .qmark { display: none; } summary { font-size: 24px; } }
+</style>

@@ -1,0 +1,133 @@
+@import "@fontsource/archivo/400.css";
+@import "@fontsource/archivo/500.css";
+@import "@fontsource/archivo/800.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+:root {
+  --ink: #131313;
+  --ink-2: #161618;
+  --ink-3: #18181b;
+  --line-dark: #3a3936;
+  --line-dark-2: #5a5853;
+  --paper: #f2f0eb;
+  --paper-line: #b9b5ab;
+  --muted-on-dark: #a8a6a1;
+  --soft-on-dark: #c9c7c2;
+  --muted-on-light: #55524c;
+  --muted: #8a867d;
+  --red: #e5364e;
+  --red-deep: #c8102e;
+  --red-ui: #d1344b;
+  --green: #1c7c5a;
+  --green-soft: #6fcf9f;
+
+  --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --pad: 48px;
+  --section-y: 104px;
+}
+
+@media (max-width: 899px) {
+  :root { --pad: 20px; --section-y: 72px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--red); color: #fff; }
+
+a { color: inherit; transition: transform .15s; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+/* Type roles */
+.d {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.075em;
+  word-spacing: 0.16em;
+  line-height: .82;
+  margin: 0;
+}
+.d-wide { word-spacing: 0.16em; }
+.m {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.b {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+}
+.h-xl { font-size: clamp(40px, 7.2vw, 112px); }
+.h-l { font-size: clamp(40px, 6.4vw, 100px); }
+
+/* Sections */
+.section { position: relative; padding: var(--section-y) var(--pad); }
+.light { background: var(--paper); color: var(--ink); }
+.dark { background: var(--ink); color: var(--paper); }
+.eyebrow { color: var(--muted-on-dark); }
+.light .eyebrow { color: var(--muted-on-light); }
+.stack { display: flex; flex-direction: column; }
+.split { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 72px; }
+.split > .col-l { flex: 1 1 460px; display: flex; flex-direction: column; gap: 28px; }
+.split > .col-r { flex: 1 1 520px; min-width: 0; }
+
+/* Ghost section numbers */
+.ghost {
+  position: absolute; top: 28px; right: var(--pad); z-index: 0;
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(110px, 15vw, 220px); line-height: .8; letter-spacing: -0.06em;
+  color: transparent; -webkit-text-stroke: 1.5px var(--paper); opacity: .14;
+  pointer-events: none; user-select: none;
+}
+.light .ghost { -webkit-text-stroke-color: var(--ink); opacity: .1; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  min-height: 56px; padding: 0 30px; border-radius: 999px;
+  text-decoration: none; font-weight: 500; font-size: 18px; white-space: nowrap;
+  border: 1px solid transparent; cursor: pointer; font-family: inherit;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-solid { background: var(--paper); color: var(--ink); }
+.btn-line { border-color: #8a8780; color: var(--paper); background: transparent; }
+.light .btn-line { border-color: var(--ink); color: var(--ink); }
+.btn-red { background: var(--red-deep); color: var(--paper); }
+.btn.m { font-size: 12px; }
+.btn-sm { min-height: 44px; padding: 0 20px; }
+
+.tl { text-decoration: none; }
+.tl:hover, nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.ul-red { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2.2px; text-underline-offset: 6px; }
+
+/* Grain */
+.grain { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: .06; mix-blend-mode: overlay; width: 100%; height: 100%; }
+
+/* Skip link */
+.skip { position: absolute; left: -9999px; top: 0; z-index: 70; background: var(--red); color: #fff; text-decoration: none; padding: 14px 22px; }
+.skip:focus { left: 0; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

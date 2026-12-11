@@ -1,0 +1,48 @@
+---
+import { repo, releasesUrl, github, versionLabel, release } from "../data/site";
+---
+<section id="github" data-a="s-gh" class="section dark gh">
+  <span class="ghost" aria-hidden="true">07</span>
+  <div class="split">
+    <div class="col-l intro">
+      <span class="m eyebrow">07 / GitHub + version</span>
+      <h2 class="d d-wide h-l">Built in<br />the open.</h2>
+      <p class="b note">Placeholder: the code, the releases and the roadmap are public. These numbers come live from GitHub.</p>
+      <div class="m btns">
+        <a class="btn btn-solid m" href={repo}>View on GitHub</a>
+        <a class="btn btn-line m" href={releasesUrl}>Changelog</a>
+      </div>
+    </div>
+    <div class="col-r stats">
+      <div data-a="c0" class="latest">
+        <div class="v"><span class="m eyebrow">Latest release</span><strong class="d ver">{versionLabel}</strong></div>
+        <span class="m eyebrow date">Released {release.date}</span>
+      </div>
+      <div data-a="c1" class="nums">
+        <div><strong class="d n">{github.commits}</strong><span class="m eyebrow">Commits</span></div>
+        <div><strong class="d n">{github.pullRequests}</strong><span class="m eyebrow">Pull requests</span></div>
+        <div><strong class="d n">{github.openIssues}</strong><span class="m eyebrow">Open issues</span></div>
+      </div>
+      <div data-a="c2" class="m last"><span>Last commit {github.lastCommit}</span><a class="tl act" href={`${repo}/commits`}>See activity</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gh { border-top: 1px solid var(--line-dark); padding-bottom: 104px; }
+  .split { gap: 48px 80px; }
+  .intro { flex: 1 1 400px; align-items: flex-start; }
+  .note { max-width: 400px; color: var(--soft-on-dark); }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .stats { flex: 1 1 460px; display: flex; flex-direction: column; padding-left: 40px; margin-top: 12px; }
+  .latest { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 16px; padding: 22px 0 24px; border-top: 1px solid var(--line-dark-2); }
+  .v { display: flex; flex-direction: column; gap: 10px; }
+  .ver { font-size: 64px; }
+  .date { margin-left: auto; }
+  .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 24px 0; border-top: 1px solid var(--line-dark-2); }
+  .nums div { display: flex; flex-direction: column; gap: 8px; }
+  .n { font-size: 44px; }
+  .last { display: flex; align-items: center; gap: 16px; min-height: 56px; border-top: 1px solid var(--line-dark-2); border-bottom: 1px solid var(--line-dark-2); color: var(--soft-on-dark); }
+  .act { margin-left: auto; color: var(--paper); padding: 14px 0; }
+  @media (max-width: 899px) { .stats { padding-left: 0; } .ver { font-size: 48px; } .n { font-size: 32px; } }
+</style>

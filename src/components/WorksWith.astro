@@ -1,0 +1,24 @@
+---
+import { apps } from "../data/site";
+const list = [...apps, ...apps];
+---
+<section class="ribbon light" aria-label="Works with">
+  <div class="d label">Works with:</div>
+  <ul class="track" role="list">
+    {list.map((n, i) => (
+      <li aria-hidden={i >= apps.length ? "true" : undefined}>
+        <span class="logo" style={`transform: rotate(${i % 2 ? -5 : 5}deg)`} aria-hidden="true">{n[0]}</span>{n}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .ribbon { position: relative; overflow: hidden; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .label { position: absolute; left: 0; top: 0; bottom: 0; z-index: 2; display: flex; align-items: center; padding: 0 32px 0 var(--pad); background: var(--ink); color: var(--paper); font-size: 24px; }
+  .track { list-style: none; margin: 0; padding: 22px 0; display: flex; width: max-content; font-weight: 500; font-size: 20px; animation: slide 40s linear infinite; }
+  li { display: flex; align-items: center; gap: 12px; padding-right: 60px; white-space: nowrap; }
+  .logo { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1.5px solid var(--ink); border-radius: 9px; font-family: var(--font-display); font-weight: 800; font-size: 16px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (max-width: 899px) { .label { font-size: 18px; padding-right: 18px; } .track { font-size: 17px; } }
+</style>

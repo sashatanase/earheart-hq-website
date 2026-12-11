@@ -1,0 +1,45 @@
+---
+import { tones, toneSaid } from "../data/site";
+---
+<section id="style" class="section light split" data-tones>
+  <span class="ghost" aria-hidden="true">03</span>
+  <div class="col-l">
+    <span class="m eyebrow">03 / Cleanup style</span>
+    <h2 class="d d-wide h-l">It writes<br />the way<br />you talk.</h2>
+    <p class="b note">Placeholder: Earheart adapts to your tone of voice. Pick a style or teach it your own.</p>
+  </div>
+  <div data-a="demo" class="col-r demo">
+    <div class="m picks" role="group" aria-label="Cleanup style">
+      {tones.map((t, i) => <button type="button" class="m pick" aria-pressed={i === 0 ? "true" : "false"} data-text={t.text}>{t.name}</button>)}
+    </div>
+    <div class="said"><span class="m dim">You said</span><p class="b dim">{toneSaid}</p></div>
+    <div class="wrote"><span class="m dim">Earheart wrote</span><p class="out" aria-live="polite"><span data-out>{tones[0].text}</span><span class="caret" aria-hidden="true"></span></p></div>
+  </div>
+</section>
+
+<style>
+  .note { max-width: 430px; color: var(--muted-on-light); }
+  .demo { display: flex; flex-direction: column; padding: 8px 12px; }
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 20px; }
+  .pick { min-height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+  .pick[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .said, .wrote { display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid var(--paper-line); }
+  .wrote { min-height: 200px; padding-bottom: 0; }
+  .dim { color: var(--muted-on-light); }
+  .said .b { font-size: 15px; }
+  .out { margin: 0; font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; }
+  .caret { display: inline-block; width: 3px; height: 24px; margin-left: 6px; vertical-align: -2px; background: var(--ink); animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (max-width: 899px) { .out { font-size: 22px; } .wrote { min-height: 160px; } }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-tones]")) {
+    const out = root.querySelector<HTMLElement>("[data-out]")!;
+    const picks = [...root.querySelectorAll<HTMLButtonElement>(".pick")];
+    picks.forEach((b) => b.addEventListener("click", () => {
+      picks.forEach((p) => p.setAttribute("aria-pressed", String(p === b)));
+      out.textContent = b.dataset.text ?? "";
+    }));
+  }
+</script>
