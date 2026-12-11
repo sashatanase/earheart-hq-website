@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { repo, socials, versionLabel, hero } from "../data/site";
+import { repo, socials, versionLabel, hero, to } from "../data/site";
 
 interface Props {
   title: string;
@@ -18,7 +18,7 @@ const { title, description = hero.lead, header = "site" } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#131313" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={to("/favicon.svg")} type="image/svg+xml" />
   </head>
   <body>
     <svg class="grain" aria-hidden="true">
@@ -29,20 +29,20 @@ const { title, description = hero.lead, header = "site" } = Astro.props;
 
     <header class="site-header">
       <div class="bar">
-        <a href="/" class="d logo">Earheart</a>
+        <a href={to("/")} class="d logo">Earheart</a>
         {header === "site" ? (
           <>
             <nav class="m nav" aria-label="Main">
-              <a href="/about/">About</a>
+              <a href={to("/about/")}>About</a>
               <a href={repo}>GitHub</a>
             </nav>
             <div class="m actions">
-              <a class="btn btn-line btn-sm m" href="/#try">Try live</a>
-              <a class="btn btn-solid btn-sm m" href="/#download"><span class="rec" aria-hidden="true"></span>Download</a>
+              <a class="btn btn-line btn-sm m" href={to("/#try")}>Try live</a>
+              <a class="btn btn-solid btn-sm m" href={to("/#download")}><span class="rec" aria-hidden="true"></span>Download</a>
             </div>
           </>
         ) : (
-          <a href="/" class="m tl back">← Back to Earheart</a>
+          <a href={to("/")} class="m tl back">← Back to Earheart</a>
         )}
       </div>
     </header>
@@ -55,10 +55,10 @@ const { title, description = hero.lead, header = "site" } = Astro.props;
           <p class="b lead">Earheart lets you talk to any AI tool or app you use and cleans up your thoughts on the way.</p>
           <nav aria-label="Sitemap" class="m col">
             <span class="label">Sitemap</span>
-            <a href="/">Home</a>
-            <a href="/about/">About</a>
-            <a href="/#try">Try live</a>
-            <a href="/#download">Download</a>
+            <a href={to("/")}>Home</a>
+            <a href={to("/about/")}>About</a>
+            <a href={to("/#try")}>Try live</a>
+            <a href={to("/#download")}>Download</a>
           </nav>
           <nav aria-label="Socials" class="m col">
             <span class="label">Socials</span>

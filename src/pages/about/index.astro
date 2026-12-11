@@ -1,12 +1,13 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { to } from "../../data/site";
 ---
 <Base title="About · Earheart">
   <main id="main" class="section dark about">
     <span class="m eyebrow">About</span>
     <h1 class="d d-wide h-xl">Coming next.</h1>
     <p class="b">Placeholder: the About page (why we built it, team, open source and privacy, roadmap) is the next page to design.</p>
-    <a class="btn btn-solid" href="/">Back to the homepage</a>
+    <a class="btn btn-solid" href={to("/")}>Back to the homepage</a>
   </main>
 </Base>
 <style>

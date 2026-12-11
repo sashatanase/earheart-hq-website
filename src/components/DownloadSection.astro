@@ -1,5 +1,5 @@
 ---
-import { platforms, releasesUrl, versionLabel, release } from "../data/site";
+import { platforms, releasesUrl, versionLabel, release, to } from "../data/site";
 const dl = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg>';
 ---
 <section id="download" class="section dark dlsec">
@@ -20,7 +20,7 @@ const dl = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="
             <div class="name"><strong class="d">{p.name}</strong><span class="m soft">{p.rowNote}</span></div>
             <div class="m opts">
               {p.variants.map((v, i) => (
-                <a class:list={["btn", "m", i === 0 ? "btn-solid" : "btn-line"]} href={`/download/${p.slug}/${p.variants.length > 1 ? `?type=${v.id}` : ""}`}>
+                <a class:list={["btn", "m", i === 0 ? "btn-solid" : "btn-line"]} href={to(`/download/${p.slug}/${p.variants.length > 1 ? `?type=${v.id}` : ""}`)}>
                   {i === 0 && <Fragment set:html={dl} />}{v.name}
                 </a>
               ))}

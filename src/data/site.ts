@@ -1,5 +1,8 @@
 // All copy and product facts live here. Bracketed values are placeholders.
 
+/** Prefix an internal path with the site's base path (set by BASE_PATH at build time). */
+export const to = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, "") + path;
+
 export const repo = "https://github.com/earheart-hq/earheart";
 export const releasesUrl = `${repo}/releases`;
 export const issuesUrl = `${repo}/issues`;

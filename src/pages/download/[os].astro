@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { platforms, assetUrl, versionLabel, release, issuesUrl, type Platform } from "../../data/site";
+import { platforms, assetUrl, versionLabel, release, issuesUrl, to, type Platform } from "../../data/site";
 
 export function getStaticPaths() {
   return platforms.map((p) => ({ params: { os: p.slug }, props: { p } }));
@@ -85,9 +85,9 @@ const dl = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="
         <span class="soft">Other platforms</span>
         {platforms.map((o) => o.slug === p.slug
           ? <span aria-current="page" class="soft">{o.name}</span>
-          : <a class="tl" href={`/download/${o.slug}/`}>{o.name}</a>)}
+          : <a class="tl" href={to(`/download/${o.slug}/`)}>{o.name}</a>)}
       </nav>
-      <a href="/" class="m tl">← Back to Earheart</a>
+      <a href={to("/")} class="m tl">← Back to Earheart</a>
     </footer>
   </main>
 </Base>
